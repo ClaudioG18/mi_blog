@@ -1,0 +1,17 @@
+<style>
+    body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 50px; }
+    .form-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+    input, textarea, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+    button { width: 100%; padding: 12px; background: #42b72a; color: white; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+
+<div class="form-card">
+    <h2>Formulario de Publicación</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.media }} {{ form.as_p }}
+        <button type="submit">Guardar Cambios</button>
+    </form>
+    <br>
+    <a href="{% url 'post_list' %}">Cancelar</a>
+</div>

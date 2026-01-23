@@ -1,0 +1,15 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenido a Mi Blog</h1>
+        <p class="col-md-12 fs-4">Esta es la entrega final del proyecto Django.</p>
+        <hr class="my-4">
+        <div class="d-grid gap-2 d-md-flex justify-content-center">
+            <a href="{% url 'pages' %}" class="btn btn-primary btn-lg px-4">Ver Publicaciones (Pages)</a>
+            <a href="{% url 'about' %}" class="btn btn-outline-secondary btn-lg px-4">Sobre mí</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

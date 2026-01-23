@@ -1,0 +1,6 @@
+<h1>{{ object.titulo }}</h1>
+<h3>{{ object.sub_titulo }}</h3>
+<p>{{ object.cuerpo|safe }}</p>
+<p>Autor: {{ object.autor }}</p>
+<hr>
+<a href="{% url 'post_list' %}">Volver al inicio</a>

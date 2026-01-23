@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Blog</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #1877f2; text-align: center; }
+        .btn-crear { display: block; width: fit-content; margin: 20px auto; padding: 12px 20px; background-color: #42b72a; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .card img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; }
+        .links { margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee; }
+        .btn-link { text-decoration: none; color: #1877f2; font-weight: 600; margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Mis Publicaciones</h1>
+    <a href="{% url 'post_create' %}" class="btn-crear">+ Crear Nueva Publicación</a>
+
+    {% for post in object_list %}
+        <div class="card">
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}">
+            {% endif %}
+            <h2>{{ post.titulo }}</h2>
+            <p>{{ post.subtitulo }}</p> <div class="links">
+                <a href="{% url 'post_detail' post.pk %}" class="btn-link">Leer más</a>
+                <a href="{% url 'post_update' post.pk %}" class="btn-link">Editar</a>
+                <a href="{% url 'post_delete' post.pk %}" class="btn-link" style="color:red;">Eliminar</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay publicaciones.</p>
+    {% endfor %}
+</body>
+</html>

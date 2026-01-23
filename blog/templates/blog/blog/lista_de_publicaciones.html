@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Blog - Lista de Publicaciones</title>
+</head>
+<body>
+    <h1>Mis Publicaciones</h1>
+    
+    <a href="{% url 'post_create' %}" style="padding: 10px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">
+        + Crear Nueva Publicación
+    </a>
+    
+    <hr>
+
+    {% for post in object_list %}
+        <div style="border: 1px solid #ccc; margin-bottom: 20px; padding: 15px;">
+            <h2>{{ post.titulo }}</h2>
+            <h4>{{ post.sub_titulo }}</h4>
+            <p><strong>Autor:</strong> {{ post.autor }} | <strong>Fecha:</strong> {{ post.fecha|date:"d/m/Y" }}</p>
+            
+            <a href="{% url 'post_detail' post.pk %}">Leer más</a> | 
+            <a href="{% url 'post_update' post.pk %}">Editar</a> | 
+            <a href="{% url 'post_delete' post.pk %}">Eliminar</a>
+        </div>
+    {% empty %}
+        <p>No hay publicaciones todavía. ¡Crea la primera!</p>
+    {% endfor %}
+
+</body>
+</html>
