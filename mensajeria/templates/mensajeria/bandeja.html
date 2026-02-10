@@ -1,0 +1,30 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📬 Mi Bandeja de Entrada</h2>
+            <a href="{% url 'enviar_mensaje' %}" class="btn btn-primary btn-sm">+ Nuevo</a>
+        </div>
+
+        {% if mensajes %}
+            {% for m in mensajes %}
+            <div class="card mb-3 shadow-sm border-start border-info border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="card-subtitle mb-2 text-muted">De: <strong>{{ m.emisor.username }}</strong></h6>
+                        <small class="text-muted">{{ m.fecha|date:"d/m/Y H:i" }}</small>
+                    </div>
+                    <p class="card-text">{{ m.contenido }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-light text-center border">
+                <p class="mb-0 text-muted">No tienes mensajes nuevos todavía.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
